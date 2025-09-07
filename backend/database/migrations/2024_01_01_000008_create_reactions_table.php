@@ -16,7 +16,8 @@ return new class extends Migration
             $table->timestamps();
 
             $table->unique(['user_id', 'reactable_id', 'reactable_type', 'type'], 'reactions_unique');
-            $table->index(['reactable_type', 'reactable_id', 'type']);
+            // morphs() already creates index for reactable_type and reactable_id
+            $table->index(['type']);
             $table->index(['user_id']);
         });
     }

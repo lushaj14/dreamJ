@@ -16,7 +16,7 @@ return new class extends Migration
             $table->timestamp('read_at')->nullable();
             $table->timestamps();
 
-            $table->index(['notifiable_type', 'notifiable_id']);
+            // morphs() already creates index for notifiable_type and notifiable_id
         });
     }
 

@@ -37,10 +37,10 @@ return new class extends Migration
             $table->index(['ai_provider']);
             $table->index(['confidence_score']);
             
-            // GIN index for JSONB fields
-            $table->index('emotions', null, 'gin');
-            $table->index('symbols', null, 'gin');
-            $table->index('themes', null, 'gin');
+            // GIN index for JSONB fields (commented out - requires JSONB columns)
+            // $table->index('emotions', null, 'gin');
+            // $table->index('symbols', null, 'gin');
+            // $table->index('themes', null, 'gin');
             
             // Vector index for similarity search (commented out - requires pgvector)
             // DB::statement('CREATE INDEX dream_analyses_embedding_idx ON dream_analyses USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100)');

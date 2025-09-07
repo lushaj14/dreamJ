@@ -22,7 +22,7 @@ return new class extends Migration
             $table->json('context')->nullable(); // additional context data
             $table->timestamps();
 
-            $table->index(['auditable_type', 'auditable_id']);
+            // morphs() already creates index for auditable_type and auditable_id
             $table->index(['user_id', 'event']);
             $table->index(['event']);
             $table->index(['created_at']);

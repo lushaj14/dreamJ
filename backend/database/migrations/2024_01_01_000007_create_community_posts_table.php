@@ -31,7 +31,7 @@ return new class extends Migration
             $table->index(['published_at', 'is_pinned', 'is_featured']);
             $table->index(['like_count']);
             $table->index(['view_count']);
-            $table->index('tags', null, 'gin');
+            // $table->index('tags', null, 'gin'); // Requires JSONB column
         });
     }
 

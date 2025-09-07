@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Read(//Users/hakancetinaslan/Documents/**)",
-      "Bash(composer create-project:*)"
+      "Bash(composer create-project:*)",
+      "Bash(php artisan migrate:*)",
+      "Bash(composer update:*)",
+      "Bash(php artisan vendor:publish:*)",
+      "Bash(php artisan:*)"
     ],
     "deny": [],
     "ask": []
