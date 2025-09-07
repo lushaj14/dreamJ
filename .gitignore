@@ -60,3 +60,12 @@ coverage/
 .env.test.local
 .env.production.localmobile/node_modules/
 mobile/ios/
+
+# Node modules
+node_modules/
+mobile/node_modules/
+mobile/ios/
+mobile/.expo/
+*.log
+package-lock.json
+mobile/package-lock.json
