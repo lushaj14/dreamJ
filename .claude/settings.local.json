@@ -18,7 +18,8 @@
       "Bash(npx create-expo-app:*)",
       "Bash(npx expo install:*)",
       "Bash(pkill:*)",
-      "Bash(osascript:*)"
+      "Bash(osascript:*)",
+      "Bash(curl:*)"
     ],
     "deny": [],
     "ask": []
