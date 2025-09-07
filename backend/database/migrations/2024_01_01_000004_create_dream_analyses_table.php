@@ -3,13 +3,14 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
     public function up(): void
     {
-        // Enable pgvector extension
-        DB::statement('CREATE EXTENSION IF NOT EXISTS vector');
+        // Enable pgvector extension (commented out - install pgvector first)
+        // DB::statement('CREATE EXTENSION IF NOT EXISTS vector');
 
         Schema::create('dream_analyses', function (Blueprint $table) {
             $table->id();
@@ -24,7 +25,8 @@ return new class extends Migration
             $table->json('probability_map'); // confidence scores for different interpretations
             $table->json('cautions')->nullable(); // potential psychological concerns
             $table->json('suggestions')->nullable(); // recommendations
-            $table->vector('embedding', 1536)->nullable(); // OpenAI ada-002 dimensions
+            // $table->vector('embedding', 1536)->nullable(); // OpenAI ada-002 dimensions - pgvector required
+            $table->json('embedding')->nullable(); // Temporarily use JSON until pgvector is installed
             $table->decimal('confidence_score', 3, 2)->nullable(); // 0.00-1.00
             $table->integer('processing_time_ms')->nullable();
             $table->json('raw_response')->nullable(); // full AI response for debugging
@@ -40,8 +42,8 @@ return new class extends Migration
             $table->index('symbols', null, 'gin');
             $table->index('themes', null, 'gin');
             
-            // Vector index for similarity search
-            DB::statement('CREATE INDEX dream_analyses_embedding_idx ON dream_analyses USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100)');
+            // Vector index for similarity search (commented out - requires pgvector)
+            // DB::statement('CREATE INDEX dream_analyses_embedding_idx ON dream_analyses USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100)');
         });
     }
 
