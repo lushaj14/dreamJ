@@ -19,7 +19,8 @@
       "Bash(npx expo install:*)",
       "Bash(pkill:*)",
       "Bash(osascript:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(sed:*)"
     ],
     "deny": [],
     "ask": []
