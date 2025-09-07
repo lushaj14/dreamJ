@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/hakancetinaslan/Documents/**)",
+      "Bash(composer create-project:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

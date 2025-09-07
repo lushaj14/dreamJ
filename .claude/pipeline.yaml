@@ -1,0 +1,38 @@
+pipeline:
+  # ===== MVP =====
+  - name: backend-architect
+    run: |
+      # SÜPER PROMPT bağlamı: ./prompts/dreamjournal-spec.md
+      claude code run backend-architect --input ./prompts/backend.md
+      --output ./backend
+
+  - name: react-native-expo-developer
+    run: |
+      # SÜPER PROMPT bağlamı: ./prompts/dreamjournal-spec.md
+      claude code run react-native-expo-developer --input ./prompts/mobile.md
+      --output ./mobile
+
+  - name: ai-agent
+    run: |
+      # SÜPER PROMPT bağlamı: ./prompts/dreamjournal-spec.md
+      claude code run ai-agent --input ./prompts/ai.md
+      --output ./ai
+
+  - name: ads-agent
+    run: |
+      # SÜPER PROMPT bağlamı: ./prompts/dreamjournal-spec.md
+      claude code run ads-agent --input ./prompts/ads.md
+      --output ./ads
+
+  # ===== Phase 2 =====
+  - name: growth-agent
+    run: |
+      # SÜPER PROMPT bağlamı: ./prompts/dreamjournal-spec.md
+      claude code run growth-agent --input ./prompts/growth.md
+      --output ./growth
+
+  - name: admin-agent
+    run: |
+      # SÜPER PROMPT bağlamı: ./prompts/dreamjournal-spec.md
+      claude code run admin-agent --input ./prompts/admin.md
+      --output ./admin

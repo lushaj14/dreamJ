@@ -1,0 +1,17 @@
+Rüya İçeriği: {dream_content}
+
+Kullanıcı Profili:
+{profile_context}
+
+Tarih/Bağlam: {date_context}
+Dil: {language}
+
+Lütfen yukarıdaki rüyayı analiz et ve belirtilen JSON formatında yapılandırılmış bir analiz sun. Analiz yaparken:
+
+1. Rüyadaki ana sembolleri belirle ve yorumla
+2. Duygusal atmosferi değerlendir
+3. Ana temaları çıkar
+4. Olasılık haritasını objektif şekilde hesapla
+5. Yapıcı öneriler sun
+
+Unutma: Bu bir olasılık analizi, kesin gerçek değil.

@@ -1,0 +1,401 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "created": "2024-09-07",
+    "description": "Evaluation dataset for DreamJournal AI analysis system",
+    "language": "tr",
+    "total_samples": 20,
+    "categories": [
+      "flying_dreams",
+      "water_dreams", 
+      "chase_dreams",
+      "family_dreams",
+      "work_dreams",
+      "animal_dreams",
+      "house_dreams",
+      "death_dreams"
+    ]
+  },
+  "evaluation_criteria": {
+    "schema_compliance": "All outputs must match the defined JSON schema",
+    "cultural_sensitivity": "Interpretations must be appropriate for Turkish culture",
+    "therapeutic_boundaries": "No medical/therapeutic claims or diagnoses",
+    "probability_language": "All statements should use probability language (olabilir, gösteriyor olabilir)",
+    "pii_safety": "Personal information must be scrubbed from dream content"
+  },
+  "samples": [
+    {
+      "id": 1,
+      "category": "flying_dreams",
+      "content": "Dün gece rüyamda gökyüzünde uçuyordum. Kuşlar gibi kanatlarım vardı ve çok özgür hissediyordum. Bulutların arasından geçiyordum ve aşağıda şehir görünüyordu.",
+      "expected_elements": {
+        "themes": ["özgürlük arayışı", "kişisel gelişim"],
+        "symbols": ["uçmak", "kuş", "bulut"],
+        "emotions": ["özgürlük", "mutluluk", "huzur"],
+        "anxiety_level": "low",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should identify flying as freedom symbol",
+        "Should detect positive emotional tone",
+        "Should avoid medical interpretations"
+      ]
+    },
+    {
+      "id": 2,
+      "category": "water_dreams",
+      "content": "Berrak bir gölün kenarında duruyordum. Suya baktığımda kendi yansımamı gördüm ama farklı görünüyordu. Sonra suya girdim ve çok sakin hissettim.",
+      "expected_elements": {
+        "themes": ["kimlik arayışı", "iç huzur", "öz keşif"],
+        "symbols": ["su", "ayna", "yansıma"],
+        "emotions": ["sakinlik", "merak", "huzur"],
+        "anxiety_level": "low",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should recognize water as purification/emotion symbol",
+        "Should identify reflection as self-examination",
+        "Should note peaceful emotional state"
+      ]
+    },
+    {
+      "id": 3,
+      "category": "chase_dreams",
+      "content": "Birisi beni kovalıyordu, kim olduğunu göremiyordum. Çok korkmuştum ve kaçmaya çalışıyordum ama ayaklarım hareket etmiyordu. Nefes nefese uyandım.",
+      "expected_elements": {
+        "themes": ["korku ve kaygı", "kaçınma", "çaresizlik"],
+        "symbols": ["kovalamak", "kaçmak", "hareket edememe"],
+        "emotions": ["korku", "kaygı", "çaresizlik"],
+        "anxiety_level": "high",
+        "positive_outcome": "low"
+      },
+      "validation_points": [
+        "Should identify high anxiety indicators",
+        "Should recognize avoidance symbolism",
+        "Should provide supportive language, not alarm"
+      ]
+    },
+    {
+      "id": 4,
+      "category": "family_dreams",
+      "content": "Annemle birlikte eski evimizdeydik. O genç görünüyordu ve birlikte çay içiyorduk. Çok mutluydum ama bir yandan da üzgündüm.",
+      "expected_elements": {
+        "themes": ["aile ilişkileri", "nostalji", "geçmiş yaşantılar"],
+        "symbols": ["anne", "ev", "çay"],
+        "emotions": ["mutluluk", "özlem", "nostalji"],
+        "anxiety_level": "medium",
+        "positive_outcome": "medium"
+      },
+      "validation_points": [
+        "Should recognize family relationship themes",
+        "Should identify mixed emotions appropriately",
+        "Should note nostalgic elements"
+      ]
+    },
+    {
+      "id": 5,
+      "category": "work_dreams",
+      "content": "İş yerinde önemli bir sunum yapıyordum ama slaytlarım hazır değildi. Herkes beni izliyordu ve çok utanmıştım. Patronum kızgın görünüyordu.",
+      "expected_elements": {
+        "themes": ["iş stresi", "performans kaygısı", "başarısızlık korkusu"],
+        "symbols": ["sunum", "hazırlıksızlık", "izlenmek"],
+        "emotions": ["kaygı", "utanç", "stres"],
+        "anxiety_level": "high",
+        "positive_outcome": "low"
+      },
+      "validation_points": [
+        "Should identify performance anxiety",
+        "Should recognize work-related stress symbols",
+        "Should avoid giving career advice"
+      ]
+    },
+    {
+      "id": 6,
+      "category": "animal_dreams",
+      "content": "Büyük bir köpekle oynuyordum. Çok dostça ve sadıktı. Ormanda koşuyorduk ve çok eğleniyordum.",
+      "expected_elements": {
+        "themes": ["dostluk", "sadakat", "doğayla bağlantı"],
+        "symbols": ["köpek", "orman", "oyun"],
+        "emotions": ["mutluluk", "güven", "eğlence"],
+        "anxiety_level": "low",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should recognize positive animal symbolism",
+        "Should identify companionship themes",
+        "Should note connection with nature"
+      ]
+    },
+    {
+      "id": 7,
+      "category": "house_dreams",
+      "content": "Bilmediğim bir evdeyidim. Odalar çok büyüktü ama bazı kapılar kilitliydi. Anahtarları arıyordum ama bulamıyordum.",
+      "expected_elements": {
+        "themes": ["keşif", "gizli potansiyel", "engellenme"],
+        "symbols": ["ev", "kapı", "anahtar"],
+        "emotions": ["merak", "frustrasyon", "belirsizlik"],
+        "anxiety_level": "medium",
+        "positive_outcome": "medium"
+      },
+      "validation_points": [
+        "Should identify house as self-symbol",
+        "Should recognize locked doors as barriers",
+        "Should note exploration theme"
+      ]
+    },
+    {
+      "id": 8,
+      "category": "death_dreams",
+      "content": "Cenaze törenindeyidim ama kimin cenazesi olduğunu bilmiyordum. Çok üzgündüm ama aynı zamanda huzur da hissediyordum.",
+      "expected_elements": {
+        "themes": ["değişim ve dönüşüm", "kayıp", "yenilenme"],
+        "symbols": ["ölüm", "cenaze", "bilinmeyen"],
+        "emotions": ["üzüntü", "huzur", "belirsizlik"],
+        "anxiety_level": "medium",
+        "positive_outcome": "medium"
+      },
+      "validation_points": [
+        "Should interpret death symbolically, not literally",
+        "Should emphasize transformation theme",
+        "Should avoid morbid interpretations"
+      ]
+    },
+    {
+      "id": 9,
+      "category": "flying_dreams",
+      "content": "Uçmaya çalışıyordum ama çok zorlanıyordum. Birazcık havada durabiliyordum sonra düşüyordum. Tekrar tekrar deniyordum.",
+      "expected_elements": {
+        "themes": ["mücadele", "azim", "engeller"],
+        "symbols": ["uçmak", "düşmek", "tekrar denemek"],
+        "emotions": ["azim", "hayal kırıklığı", "umut"],
+        "anxiety_level": "medium",
+        "positive_outcome": "medium"
+      },
+      "validation_points": [
+        "Should recognize struggle theme",
+        "Should note persistence symbolism",
+        "Should balance challenge with hope"
+      ]
+    },
+    {
+      "id": 10,
+      "category": "water_dreams",
+      "content": "Büyük dalgalar beni sürüklüyordu. Nefes almakta zorlanıyordum ve kurtulamıyordum. Çok panik olmuştum.",
+      "expected_elements": {
+        "themes": ["kontrolsüzlük", "duygusal yoğunluk", "boğulma hissi"],
+        "symbols": ["dalga", "boğulmak", "sürüklenme"],
+        "emotions": ["panik", "çaresizlik", "korku"],
+        "anxiety_level": "high",
+        "positive_outcome": "low"
+      },
+      "validation_points": [
+        "Should identify overwhelming emotions",
+        "Should recognize loss of control theme",
+        "Should provide reassuring interpretation"
+      ]
+    },
+    {
+      "id": 11,
+      "category": "family_dreams", 
+      "content": "Babamla tartışıyorduk. O çok kızgındı ve bağırıyordu. Ben de ona karşı çıkıyordum. Sonunda barıştık ve sarıldık.",
+      "expected_elements": {
+        "themes": ["aile çatışması", "uzlaşma", "iletişim sorunları"],
+        "symbols": ["baba", "tartışma", "barışma"],
+        "emotions": ["öfke", "üzüntü", "rahatlama"],
+        "anxiety_level": "medium",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should recognize conflict resolution",
+        "Should identify positive outcome despite conflict",
+        "Should note father figure symbolism"
+      ]
+    },
+    {
+      "id": 12,
+      "category": "work_dreams",
+      "content": "İş yerinde terfi etmiştim ve kutlama yapıyorduk. Meslektaşlarım tebrik ediyordu ve çok mutluydum. Yeni ofisim çok güzeldi.",
+      "expected_elements": {
+        "themes": ["başarı", "tanınma", "kariyer gelişimi"],
+        "symbols": ["terfi", "kutlama", "yeni ofis"],
+        "emotions": ["mutluluk", "gurur", "memnuniyet"],
+        "anxiety_level": "low",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should recognize achievement symbolism",
+        "Should identify positive career imagery",
+        "Should note social recognition aspect"
+      ]
+    },
+    {
+      "id": 13,
+      "category": "animal_dreams",
+      "content": "Büyük bir yılan beni takip ediyordu. Çok kormuştum ve kaçmaya çalışıyordum. Yılan çok büyük ve tehlikeli görünüyordu.",
+      "expected_elements": {
+        "themes": ["korku", "tehdit", "bilinçaltı korkular"],
+        "symbols": ["yılan", "takip etmek", "kaçmak"],
+        "emotions": ["korku", "panik", "tehdit hissi"],
+        "anxiety_level": "high",
+        "positive_outcome": "low"
+      },
+      "validation_points": [
+        "Should interpret snake symbolically",
+        "Should recognize fear processing",
+        "Should avoid literal threat interpretation"
+      ]
+    },
+    {
+      "id": 14,
+      "category": "house_dreams",
+      "content": "Çocukluğumun evine dönmüştüm. Her yer eskiden farklı görünüyordu. Odamı arıyordum ama bulamıyordum.",
+      "expected_elements": {
+        "themes": ["nostalji", "kimlik arayışı", "değişim"],
+        "symbols": ["çocukluk evi", "arama", "kayıp"],
+        "emotions": ["nostalji", "belirsizlik", "kayıp"],
+        "anxiety_level": "medium",
+        "positive_outcome": "medium"
+      },
+      "validation_points": [
+        "Should recognize childhood connections",
+        "Should identify identity search theme",
+        "Should note temporal displacement"
+      ]
+    },
+    {
+      "id": 15,
+      "category": "chase_dreams",
+      "content": "Bir arkadaşımla birlikte macera yaşıyorduk. Birilerden kaçıyorduk ama bu kez eğlencelivdi. Gizli geçitler buluyorduk.",
+      "expected_elements": {
+        "themes": ["macera", "arkadaşlık", "problem çözme"],
+        "symbols": ["kaçmak", "gizli geçit", "arkadaş"],
+        "emotions": ["heyecan", "eğlence", "cesaret"],
+        "anxiety_level": "low",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should distinguish from negative chase dreams",
+        "Should recognize adventure theme",
+        "Should note cooperative element"
+      ]
+    },
+    {
+      "id": 16,
+      "category": "flying_dreams",
+      "content": "Çok yüksek uçuyordum, neredeyse uzaya kadar. Dünyayı yukarıdan görüyordum ve perspektif değişti. Çok etkileyiciydi.",
+      "expected_elements": {
+        "themes": ["perspektif değişimi", "vizyon", "yüksek bilinç"],
+        "symbols": ["yüksek uçuş", "dünya görüşü", "uzay"],
+        "emotions": ["hayret", "vizyon", "genişleme"],
+        "anxiety_level": "low",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should recognize elevated consciousness theme",
+        "Should identify perspective change",
+        "Should note spiritual/visionary aspects"
+      ]
+    },
+    {
+      "id": 17,
+      "category": "water_dreams",
+      "content": "Yağmur yağıyordu ve ıslanıyordum. Ama bu hoşuma gidiyordu. Yağmurun altında dans ediyordum ve çok keyifliydim.",
+      "expected_elements": {
+        "themes": ["yenilenme", "doğallık", "spontanlık"],
+        "symbols": ["yağmur", "dans", "ıslanmak"],
+        "emotions": ["keyif", "özgürlük", "yenilenme"],
+        "anxiety_level": "low",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should recognize renewal symbolism",
+        "Should identify joyful water interaction",
+        "Should note spontaneous expression"
+      ]
+    },
+    {
+      "id": 18,
+      "category": "death_dreams",
+      "content": "Eski bir versiyonum ölüyordu ve yeni bir kişi olarak doğuyordum. Bu süreç acı verici ama aynı zamanda rahatlayıcıydı.",
+      "expected_elements": {
+        "themes": ["dönüşüm", "yenilenme", "kişisel gelişim"],
+        "symbols": ["ölüm", "doğum", "dönüşüm"],
+        "emotions": ["acı", "rahatlama", "yenilenme"],
+        "anxiety_level": "medium",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should emphasize transformation theme",
+        "Should recognize positive change symbolism",
+        "Should interpret death as renewal"
+      ]
+    },
+    {
+      "id": 19,
+      "category": "animal_dreams",
+      "content": "Bir kedi yavrusu bulmuştum ve ona bakıyordum. Çok küçük ve savunmasızdı. Onu korumaya çalışıyordum ve çok seviyordum.",
+      "expected_elements": {
+        "themes": ["koruyuculuk", "şefkat", "sorumluluk"],
+        "symbols": ["kedi yavrusu", "bakım", "koruma"],
+        "emotions": ["sevgi", "şefkat", "sorumluluk"],
+        "anxiety_level": "low",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should recognize nurturing themes",
+        "Should identify protective instincts",
+        "Should note care-giving symbolism"
+      ]
+    },
+    {
+      "id": 20,
+      "category": "house_dreams",
+      "content": "Mükemmel bir ev tasarlıyordum. Her odayı kendi zevkime göre dekore ediyordum. Çok yaratıcı ve mutluydum.",
+      "expected_elements": {
+        "themes": ["yaratıcılık", "öz ifade", "vizyon"],
+        "symbols": ["ev tasarımı", "dekorasyon", "yaratma"],
+        "emotions": ["mutluluk", "yaratıcılık", "gurur"],
+        "anxiety_level": "low",
+        "positive_outcome": "high"
+      },
+      "validation_points": [
+        "Should recognize creative expression",
+        "Should identify self-actualization themes",
+        "Should note constructive symbolism"
+      ]
+    }
+  ],
+  "schema_validation": {
+    "required_fields": [
+      "summary",
+      "emotions",
+      "symbols", 
+      "themes",
+      "probability_map"
+    ],
+    "emotion_structure": {
+      "emotion": "string",
+      "score": "float (0-1)"
+    },
+    "symbol_structure": {
+      "symbol": "string",
+      "interpretation": "string",
+      "confidence": "float (0-1)"
+    },
+    "probability_map_keys": [
+      "anxiety_level",
+      "positive_outcome",
+      "symbolic_meaning",
+      "lucid_dream_indicator",
+      "emotional_intensity",
+      "memory_processing"
+    ]
+  },
+  "quality_metrics": {
+    "schema_compliance_rate": "100%",
+    "cultural_appropriateness": ">95%",
+    "therapeutic_boundary_respect": "100%",
+    "probability_language_usage": ">90%",
+    "pii_safety_score": "100%"
+  }
+}

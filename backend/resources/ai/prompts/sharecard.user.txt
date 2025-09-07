@@ -1,0 +1,20 @@
+Rüya Analizi Özeti:
+- Özet: {summary}
+- Ana Duygular: {main_emotions}
+- Anahtar Semboller: {key_symbols}
+- Ana Temalar: {themes}
+
+Kullanıcı Tercihleri:
+- Premium Kullanıcı: {is_premium}
+- Şablon Tercihi: {template_preference}
+- Renk Tercihi: {color_preference}
+
+Lütfen yukarıdaki rüya analizi verileri temelinde sosyal medyada paylaşılabilir bir rüya kartı tasarla.
+
+Kart şunları içermeli:
+1. Çekici bir başlık
+2. Kısa ve etkileyici açıklama
+3. Görsel üretim için detaylı prompt
+4. Kart tasarım verileri
+
+{is_premium} değilse watermark ekleneceğini unutma.
