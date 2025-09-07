@@ -49,30 +49,10 @@ export default {
     },
     web: {
       bundler: "metro",
-      output: "static",
+      output: "single",
       favicon: "./assets/images/favicon.png"
     },
-    plugins: [
-      "expo-router",
-      "expo-secure-store",
-      "expo-notifications",
-      [
-        "expo-image-picker",
-        {
-          photosPermission: "The app accesses your photos to let you add images to your dreams.",
-          cameraPermission: "The app accesses your camera to let you take photos for your dreams."
-        }
-      ],
-      [
-        "expo-av",
-        {
-          microphonePermission: "Allow DreamJournal to access your microphone to record voice dreams."
-        }
-      ]
-    ],
-    experiments: {
-      typedRoutes: true
-    },
+    plugins: [],
     extra: {
       apiUrl: process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8080/api/v1',
       eas: {

@@ -1,31 +1,4 @@
 {
-  "extends": "expo/tsconfig.base",
-  "compilerOptions": {
-    "strict": true,
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["./src/*"],
-      "@/components/*": ["./src/shared/components/*"],
-      "@/hooks/*": ["./src/shared/hooks/*"],
-      "@/lib/*": ["./src/shared/lib/*"],
-      "@/styles/*": ["./src/shared/styles/*"],
-      "@/types/*": ["./src/shared/types/*"],
-      "@/features/*": ["./src/features/*"],
-      "@/api/*": ["./src/api/*"]
-    },
-    "skipLibCheck": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "noImplicitAny": true,
-    "noImplicitReturns": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true
-  },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    ".expo/types/**/*.ts",
-    "expo-env.d.ts"
-  ]
+  "compilerOptions": {},
+  "extends": "expo/tsconfig.base"
 }

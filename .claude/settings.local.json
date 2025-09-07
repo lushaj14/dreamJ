@@ -6,7 +6,19 @@
       "Bash(php artisan migrate:*)",
       "Bash(composer update:*)",
       "Bash(php artisan vendor:publish:*)",
-      "Bash(php artisan:*)"
+      "Bash(php artisan:*)",
+      "Bash(pod cache clean:*)",
+      "Bash(pod install:*)",
+      "Bash(npm install:*)",
+      "Bash(open:*)",
+      "Bash(rm:*)",
+      "Bash(npx expo start:*)",
+      "Bash(watchman watch-del:*)",
+      "Bash(watchman watch-project:*)",
+      "Bash(npx create-expo-app:*)",
+      "Bash(npx expo install:*)",
+      "Bash(pkill:*)",
+      "Bash(osascript:*)"
     ],
     "deny": [],
     "ask": []
