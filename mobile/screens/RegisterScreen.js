@@ -9,7 +9,8 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
-  ScrollView
+  ScrollView,
+  Switch
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useAuth } from '../context/AuthContext';
@@ -19,7 +20,9 @@ export default function RegisterScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const { register } = useAuth();
 
   const handleRegister = async () => {
@@ -38,16 +41,26 @@ export default function RegisterScreen({ navigation }) {
       return;
     }
 
+    if (!privacyAccepted) {
+      Alert.alert('Hata', 'Gizlilik politikasını kabul etmelisiniz');
+      return;
+    }
+
     setLoading(true);
+    setErrorMessage('');
     try {
-      const result = await register(name, email, password);
+      const result = await register(name, email, password, privacyAccepted);
       if (result.success) {
         // Navigation otomatik olarak AuthContext'ten gelecek
       } else {
-        Alert.alert('Hata', result.error || 'Kayıt olunamadı');
+        const errorMsg = result.error || 'Kayıt olunamadı';
+        setErrorMessage(errorMsg);
+        Alert.alert('Hata', errorMsg);
       }
     } catch (error) {
-      Alert.alert('Hata', 'Kayıt olunamadı');
+      const errorMsg = 'Kayıt olunamadı. Lütfen tekrar deneyin.';
+      setErrorMessage(errorMsg);
+      Alert.alert('Hata', errorMsg);
     } finally {
       setLoading(false);
     }
@@ -113,6 +126,26 @@ export default function RegisterScreen({ navigation }) {
                 secureTextEntry
                 autoComplete="new-password"
               />
+
+              {/* Privacy Consent */}
+              <View style={styles.privacyContainer}>
+                <Switch
+                  value={privacyAccepted}
+                  onValueChange={setPrivacyAccepted}
+                  trackColor={{ false: '#2d1f4e', true: '#6b5dd3' }}
+                  thumbColor={privacyAccepted ? '#fff' : '#8b7fdf'}
+                />
+                <Text style={styles.privacyText}>
+                  Gizlilik politikasını ve kullanım şartlarını okudum, kabul ediyorum
+                </Text>
+              </View>
+
+              {/* Error Message */}
+              {errorMessage ? (
+                <View style={styles.errorContainer}>
+                  <Text style={styles.errorText}>{errorMessage}</Text>
+                </View>
+              ) : null}
 
               <TouchableOpacity 
                 style={[styles.button, loading && styles.buttonDisabled]} 
@@ -208,5 +241,30 @@ const styles = StyleSheet.create({
   linkTextBold: {
     fontWeight: 'bold',
     color: '#fff',
+  },
+  privacyContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 8,
+    paddingHorizontal: 4,
+  },
+  privacyText: {
+    flex: 1,
+    marginLeft: 12,
+    color: '#8b7fdf',
+    fontSize: 14,
+  },
+  errorContainer: {
+    backgroundColor: 'rgba(255, 59, 48, 0.1)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 59, 48, 0.3)',
+    borderRadius: 12,
+    padding: 12,
+    marginTop: 8,
+  },
+  errorText: {
+    color: '#ff3b30',
+    fontSize: 14,
+    textAlign: 'center',
   },
 });

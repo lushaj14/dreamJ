@@ -35,15 +35,15 @@ return Application::configure(basePath: dirname(__DIR__))
             'super_admin' => \App\Http\Middleware\SuperAdminMiddleware::class,
         ]);
 
-        // Rate limiting groups
-        $middleware->throttleApi('60,1'); // 60 requests per minute
+        // Rate limiting disabled temporarily (Redis not installed)
+        // $middleware->throttleApi('60,1'); // 60 requests per minute
         
         // Custom rate limits
-        $middleware->throttleWithRedis([
-            'ai-analysis' => '10,1', // 10 AI analysis requests per minute
-            'billing' => '10,1',     // 10 billing requests per minute  
-            'ads-events' => '100,1', // 100 ad events per minute per IP
-        ]);
+        // $middleware->throttleWithRedis([
+        //     'ai-analysis' => '10,1', // 10 AI analysis requests per minute
+        //     'billing' => '10,1',     // 10 billing requests per minute  
+        //     'ads-events' => '100,1', // 100 ad events per minute per IP
+        // ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // Custom exception handling for API

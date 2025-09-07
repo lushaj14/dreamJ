@@ -166,7 +166,7 @@ class User extends Authenticatable
 
     public function getProfileAttribute(): ?array
     {
-        return $this->attributes['profile'] ? json_decode($this->attributes['profile'], true) : null;
+        return isset($this->attributes['profile']) && $this->attributes['profile'] ? json_decode($this->attributes['profile'], true) : null;
     }
 
     public function getTimezoneAttribute(): string

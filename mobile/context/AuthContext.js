@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { authAPI } from '../services/api';
 
 const AuthContext = createContext({});
 
@@ -7,51 +9,62 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // TODO: Check if user is logged in (AsyncStorage, etc.)
-    // For now, simulate loading
-    setTimeout(() => {
-      setLoading(false);
-    }, 1000);
+    // Check if user is logged in
+    checkAuthStatus();
   }, []);
 
-  const login = async (email, password) => {
+  const checkAuthStatus = async () => {
     try {
-      // TODO: API call to backend
-      // For now, simulate successful login
-      const mockUser = {
-        id: 1,
-        name: 'Test User',
-        email: email,
-      };
-      setUser(mockUser);
-      return { success: true, user: mockUser };
+      const userData = await AsyncStorage.getItem('userData');
+      const token = await AsyncStorage.getItem('userToken');
+      
+      if (userData && token) {
+        setUser(JSON.parse(userData));
+      }
     } catch (error) {
-      return { success: false, error: 'Login failed' };
+      console.error('Error checking auth status:', error);
+    } finally {
+      setLoading(false);
     }
   };
 
-  const register = async (name, email, password) => {
+  const login = async (email, password) => {
     try {
-      // TODO: API call to backend
-      // For now, simulate successful registration
-      const mockUser = {
-        id: 1,
-        name: name,
-        email: email,
-      };
-      setUser(mockUser);
-      return { success: true, user: mockUser };
+      const response = await authAPI.login(email, password);
+      setUser(response.user);
+      return { success: true, user: response.user };
     } catch (error) {
-      return { success: false, error: 'Registration failed' };
+      console.error('Login error:', error);
+      const errorMessage = error.response?.data?.message || 'Login failed. Please try again.';
+      return { success: false, error: errorMessage };
+    }
+  };
+
+  const register = async (name, email, password, privacyAccepted = false) => {
+    try {
+      const response = await authAPI.register(name, email, password, privacyAccepted);
+      setUser(response.user);
+      return { success: true, user: response.user };
+    } catch (error) {
+      console.error('Registration error:', error);
+      const errorMessage = error.response?.data?.message || error.response?.data?.errors?.privacy_consents_given?.[0] || 'Registration failed. Please try again.';
+      return { success: false, error: errorMessage };
     }
   };
 
   const logout = async () => {
     try {
-      // TODO: API call to backend if needed
+      await authAPI.logout();
       setUser(null);
+      // Force page reload for web
+      if (typeof window !== 'undefined' && window.location) {
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 100);
+      }
       return { success: true };
     } catch (error) {
+      console.error('Logout error:', error);
       return { success: false, error: 'Logout failed' };
     }
   };
