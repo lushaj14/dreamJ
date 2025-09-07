@@ -15,16 +15,16 @@ const DEFAULT_TEST_IDS = {
 // Test ad unit IDs (will be replaced with real ones in production)
 const getAdUnitIds = (TestIds) => ({
   ios: {
-    banner: __DEV__ && TestIds ? TestIds.BANNER : 'ca-app-pub-3940256099942544/2934735716',
-    interstitial: __DEV__ && TestIds ? TestIds.INTERSTITIAL : 'ca-app-pub-3940256099942544/4411468910',
-    rewarded: __DEV__ && TestIds ? TestIds.REWARDED : 'ca-app-pub-3940256099942544/1712485313',
-    native: __DEV__ && TestIds ? TestIds.NATIVE_ADVANCED : 'ca-app-pub-3940256099942544/3986624511',
+    banner: __DEV__ && TestIds?.BANNER ? TestIds.BANNER : 'ca-app-pub-3940256099942544/2934735716',
+    interstitial: __DEV__ && TestIds?.INTERSTITIAL ? TestIds.INTERSTITIAL : 'ca-app-pub-3940256099942544/4411468910',
+    rewarded: __DEV__ && TestIds?.REWARDED ? TestIds.REWARDED : 'ca-app-pub-3940256099942544/1712485313',
+    native: __DEV__ && TestIds?.NATIVE_ADVANCED ? TestIds.NATIVE_ADVANCED : 'ca-app-pub-3940256099942544/3986624511',
   },
   android: {
-    banner: __DEV__ && TestIds ? TestIds.BANNER : 'ca-app-pub-3940256099942544/6300978111',
-    interstitial: __DEV__ && TestIds ? TestIds.INTERSTITIAL : 'ca-app-pub-3940256099942544/1033173712',
-    rewarded: __DEV__ && TestIds ? TestIds.REWARDED : 'ca-app-pub-3940256099942544/5224354917',
-    native: __DEV__ && TestIds ? TestIds.NATIVE_ADVANCED : 'ca-app-pub-3940256099942544/2247696110',
+    banner: __DEV__ && TestIds?.BANNER ? TestIds.BANNER : 'ca-app-pub-3940256099942544/6300978111',
+    interstitial: __DEV__ && TestIds?.INTERSTITIAL ? TestIds.INTERSTITIAL : 'ca-app-pub-3940256099942544/1033173712',
+    rewarded: __DEV__ && TestIds?.REWARDED ? TestIds.REWARDED : 'ca-app-pub-3940256099942544/5224354917',
+    native: __DEV__ && TestIds?.NATIVE_ADVANCED ? TestIds.NATIVE_ADVANCED : 'ca-app-pub-3940256099942544/2247696110',
   },
 });
 
@@ -48,7 +48,11 @@ export const AdProvider = ({ children }) => {
   const [TestIds, setTestIds] = useState(null);
 
   // Load AdMob modules dynamically
+  // TEMP: Skip loading for Expo Go compatibility
   useEffect(() => {
+    // TEMP: Disable for Expo Go
+    return;
+    
     if (Platform.OS !== 'web' && !isPremium) {
       import('react-native-google-mobile-ads').then(AdMobModule => {
         setMobileAds(() => AdMobModule.default);
@@ -214,7 +218,7 @@ export const AdProvider = ({ children }) => {
     getBannerAdUnitId,
     getNativeAdUnitId,
     BannerAd,
-    BannerAdSize,
+    BannerAdSize: BannerAdSize || null, // Null check for Expo Go
     adConsent,
   };
 

@@ -122,12 +122,11 @@ export default function JournalScreen() {
     setLoading(true);
     try {
       const dreamData = {
-        title: title.trim(),
-        content: content.trim(),
+        content: title.trim() ? `${title.trim()}\n\n${content.trim()}` : content.trim(),
         mood: mood || 'calm',
         tags: tags.split(',').map(tag => tag.trim()).filter(tag => tag),
         date: dreamDate.toISOString(),
-        dream_type: dreamType || 'normal',
+        dream_type: dreamType || 'normal', 
         sleep_quality: sleepQuality,
         image_uri: selectedImage,
         voice_recording_uri: recordingUri,
@@ -448,7 +447,8 @@ const styles = StyleSheet.create({
   },
   header: {
     alignItems: 'center',
-    paddingVertical: 20,
+    paddingTop: Platform.OS === 'ios' ? 10 : 20,
+    paddingBottom: 20,
     paddingHorizontal: 20,
   },
   title: {

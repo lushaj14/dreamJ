@@ -12,6 +12,7 @@ import {
   Modal,
   ScrollView,
   TextInput,
+  Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { dreamsAPI, offlineStorage } from '../services/api';
@@ -115,7 +116,7 @@ export default function DreamsScreen() {
           style: 'destructive',
           onPress: async () => {
             try {
-              if (!dreamId.startsWith('local_')) {
+              if (typeof dreamId === 'string' && !dreamId.startsWith('local_')) {
                 await dreamsAPI.deleteDream(dreamId);
               }
               
@@ -173,7 +174,7 @@ export default function DreamsScreen() {
 
   const renderDreamItem = ({ item }) => {
     const date = new Date(item.date || item.createdAt);
-    const isLocal = item.id?.startsWith('local_');
+    const isLocal = typeof item.id === 'string' && item.id.startsWith('local_');
     
     return (
       <TouchableOpacity
@@ -252,7 +253,7 @@ export default function DreamsScreen() {
     if (!selectedDream) return null;
     
     const date = new Date(selectedDream.date || selectedDream.createdAt);
-    const isLocal = selectedDream.id?.startsWith('local_');
+    const isLocal = typeof selectedDream.id === 'string' && selectedDream.id.startsWith('local_');
     
     return (
       <Modal
@@ -481,7 +482,8 @@ const styles = StyleSheet.create({
   },
   header: {
     alignItems: 'center',
-    paddingVertical: 20,
+    paddingTop: Platform.OS === 'ios' ? 10 : 20,
+    paddingBottom: 20,
     paddingHorizontal: 20,
   },
   title: {

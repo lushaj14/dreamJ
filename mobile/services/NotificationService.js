@@ -4,14 +4,18 @@ import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// Configure notification handler
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: true,
-  }),
-});
+// Configure notification handler only if supported
+if (Platform.OS !== 'web' && Constants.appOwnership !== 'expo') {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowAlert: true,
+      shouldPlaySound: true,
+      shouldSetBadge: true,
+    }),
+  });
+} else {
+  console.log('Notification handler not configured - unsupported platform');
+}
 
 class NotificationService {
   constructor() {
@@ -21,6 +25,12 @@ class NotificationService {
 
   // Register for push notifications
   async registerForPushNotifications() {
+    // Skip notifications on web and Expo Go (SDK 53+)
+    if (Platform.OS === 'web' || Constants.appOwnership === 'expo') {
+      console.log('Notifications not supported on web/Expo Go');
+      return null;
+    }
+    
     let token;
     
     if (Platform.OS === 'android') {
@@ -67,6 +77,11 @@ class NotificationService {
 
   // Schedule local notifications
   async scheduleDreamReminder(time = { hour: 8, minute: 0 }) {
+    if (Platform.OS === 'web') {
+      console.log('Dream reminder scheduled for web (mock)');
+      return;
+    }
+    
     await Notifications.scheduleNotificationAsync({
       content: {
         title: "Günaydın! 🌅",
@@ -82,6 +97,11 @@ class NotificationService {
   }
 
   async scheduleEveningReflection(time = { hour: 22, minute: 0 }) {
+    if (Platform.OS === 'web') {
+      console.log('Evening reminder scheduled for web (mock)');
+      return;
+    }
+    
     await Notifications.scheduleNotificationAsync({
       content: {
         title: "İyi Geceler 🌙",
@@ -97,6 +117,11 @@ class NotificationService {
   }
 
   async scheduleWeeklyInsights() {
+    if (Platform.OS === 'web') {
+      console.log('Weekly insights scheduled for web (mock)');
+      return;
+    }
+    
     await Notifications.scheduleNotificationAsync({
       content: {
         title: "Haftalık Rüya Özetin Hazır! 📊",

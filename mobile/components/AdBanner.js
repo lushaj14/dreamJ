@@ -9,6 +9,12 @@ export default function AdBanner({ position = 'bottom', style }) {
     return null;
   }
 
+  // Skip ads if BannerAd or BannerAdSize not available (Expo Go)
+  if (!BannerAd || !BannerAdSize) {
+    console.log('AdBanner: BannerAd components not available');
+    return null;
+  }
+
   const adUnitId = getBannerAdUnitId();
 
   // Skip ads in web environment

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const API_URL = 'http://127.0.0.1:8000';
+const API_URL = 'http://192.168.1.44:8000';
 
 const api = axios.create({
   baseURL: `${API_URL}/api`,
@@ -12,10 +12,34 @@ const api = axios.create({
   },
 });
 
+// Storage helper for web/mobile compatibility
+const storage = {
+  getItem: async (key) => {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return localStorage.getItem(key);
+    }
+    return await AsyncStorage.getItem(key);
+  },
+  setItem: async (key, value) => {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      localStorage.setItem(key, value);
+      return;
+    }
+    await AsyncStorage.setItem(key, value);
+  },
+  removeItem: async (key) => {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      localStorage.removeItem(key);
+      return;
+    }
+    await AsyncStorage.removeItem(key);
+  }
+};
+
 // Request interceptor - add auth token
 api.interceptors.request.use(
   async (config) => {
-    const token = await AsyncStorage.getItem('userToken');
+    const token = await storage.getItem('userToken');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -31,8 +55,8 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     if (error.response?.status === 401) {
-      await AsyncStorage.removeItem('userToken');
-      await AsyncStorage.removeItem('userData');
+      await storage.removeItem('userToken');
+      await storage.removeItem('userData');
     }
     return Promise.reject(error);
   }
@@ -45,8 +69,8 @@ export const authAPI = {
     const token = response.data.data?.access_token || response.data.access_token || response.data.token;
     const user = response.data.data?.user || response.data.user;
     if (token) {
-      await AsyncStorage.setItem('userToken', token);
-      await AsyncStorage.setItem('userData', JSON.stringify(user));
+      await storage.setItem('userToken', token);
+      await storage.setItem('userData', JSON.stringify(user));
     }
     return { token, user };
   },
@@ -62,20 +86,19 @@ export const authAPI = {
     const token = response.data.data?.access_token || response.data.access_token || response.data.token;
     const user = response.data.data?.user || response.data.user;
     if (token) {
-      await AsyncStorage.setItem('userToken', token);
-      await AsyncStorage.setItem('userData', JSON.stringify(user));
+      await storage.setItem('userToken', token);
+      await storage.setItem('userData', JSON.stringify(user));
     }
     return { token, user };
   },
 
   logout: async () => {
+    // Only make API call, storage clearing is handled by AuthContext
     try {
       await api.post('/v1/auth/logout');
     } catch (error) {
-      console.log('Logout error:', error);
-    } finally {
-      await AsyncStorage.removeItem('userToken');
-      await AsyncStorage.removeItem('userData');
+      console.log('Logout API error:', error);
+      throw error; // Re-throw to let AuthContext handle
     }
   },
 };
@@ -93,38 +116,30 @@ export const dreamsAPI = {
   },
 
   createDream: async (dreamData) => {
-    const formData = new FormData();
+    // Map frontend data to backend schema
+    const backendData = {
+      content: dreamData.content,
+      mood_before: dreamData.mood || null,
+      mood_after: null, // We'll add this to frontend later
+      sleep_quality: dreamData.sleep_quality || null,
+      tags: dreamData.tags || null,
+      dream_date: dreamData.date,
+      recorded_at: new Date().toISOString(),
+      privacy_level: 'private',
+      request_analysis: true, // Auto-request analysis
+      
+      // Map dream_type to boolean flags
+      is_lucid: dreamData.dream_type === 'lucid',
+      is_nightmare: dreamData.dream_type === 'nightmare', 
+      is_recurring: dreamData.dream_type === 'recurring',
+    };
+
+    // TODO: Handle image and voice files later
+    // For now, we'll focus on text data
     
-    formData.append('title', dreamData.title);
-    formData.append('content', dreamData.content);
-    formData.append('mood', dreamData.mood || 'calm');
-    formData.append('dream_type', dreamData.dream_type || 'normal');
-    formData.append('sleep_quality', dreamData.sleep_quality.toString());
-    formData.append('date', dreamData.date);
-    
-    if (dreamData.tags && dreamData.tags.length > 0) {
-      formData.append('tags', JSON.stringify(dreamData.tags));
-    }
-    
-    if (dreamData.image_uri) {
-      formData.append('image', {
-        uri: dreamData.image_uri,
-        type: 'image/jpeg',
-        name: 'dream_image.jpg',
-      });
-    }
-    
-    if (dreamData.voice_recording_uri) {
-      formData.append('voice_recording', {
-        uri: dreamData.voice_recording_uri,
-        type: 'audio/m4a',
-        name: 'dream_audio.m4a',
-      });
-    }
-    
-    const response = await api.post('/v1/dreams', formData, {
+    const response = await api.post('/v1/dreams', backendData, {
       headers: {
-        'Content-Type': 'multipart/form-data',
+        'Content-Type': 'application/json',
       },
     });
     return response.data;

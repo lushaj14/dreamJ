@@ -6,14 +6,14 @@ export default {
     slug: "dreamjournal",
     version: "1.0.0",
     orientation: "portrait",
-    icon: "./assets/images/icon.png",
+    icon: null,
     scheme: "dreamjournal",
     userInterfaceStyle: "automatic",
-    splash: {
-      image: "./assets/images/splash.png",
-      resizeMode: "contain",
-      backgroundColor: "#1a1a2e"
-    },
+    // splash: {
+    //   image: "./assets/images/splash.png",
+    //   resizeMode: "contain",
+    //   backgroundColor: "#1a1a2e"
+    // },
     assetBundlePatterns: [
       "**/*"
     ],

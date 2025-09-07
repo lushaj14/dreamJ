@@ -16,7 +16,7 @@ class CreateDreamData
         public bool $isNightmare = false,
         public bool $isRecurring = false,
         public ?Carbon $recordedAt = null,
-        public Carbon $dreamDate = null,
+        public ?Carbon $dreamDate = null,
         public string $privacyLevel = 'private',
         public bool $requestAnalysis = false
     ) {
