@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../dreams/create_dream_screen.dart';
 
 class JournalScreen extends StatefulWidget {
   const JournalScreen({super.key});
@@ -45,9 +46,15 @@ class _JournalScreenState extends State<JournalScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          // Navigate to create dream screen
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const CreateDreamScreen(),
+            ),
+          );
         },
         child: const Icon(Icons.add),
+        backgroundColor: const Color(0xFF8B7FDF),
       ),
     );
   }

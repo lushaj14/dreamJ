@@ -1,15 +1,15 @@
 class ApiConfig {
   // Base URL for the Laravel backend
-  static const String baseUrl = 'http://192.168.1.44:8080/api';
+  static const String baseUrl = 'http://192.168.1.40:8080/api';
   
   // API endpoints
-  static const String loginEndpoint = '/auth/login';
-  static const String registerEndpoint = '/auth/register';
-  static const String logoutEndpoint = '/auth/logout';
-  static const String userEndpoint = '/auth/user';
-  static const String dreamsEndpoint = '/dreams';
-  static const String communityEndpoint = '/community';
-  static const String insightsEndpoint = '/insights';
+  static const String loginEndpoint = '/v1/auth/login';
+  static const String registerEndpoint = '/v1/auth/register';
+  static const String logoutEndpoint = '/v1/auth/logout';
+  static const String userEndpoint = '/v1/auth/user';
+  static const String dreamsEndpoint = '/v1/dreams';
+  static const String communityEndpoint = '/v1/community';
+  static const String insightsEndpoint = '/v1/insights';
   
   // Request headers
   static const Map<String, String> defaultHeaders = {

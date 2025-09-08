@@ -24,8 +24,8 @@ class AuthService {
         },
       );
       
-      if (response.statusCode == 200 && response.data['success'] == true) {
-        final token = response.data['data']['token'];
+      if (response.statusCode == 200) {
+        final token = response.data['data']['access_token'];
         final userData = response.data['data']['user'];
         
         // Save token and user data
@@ -53,6 +53,8 @@ class AuthService {
     required String email,
     required String password,
     required String passwordConfirmation,
+    bool privacyConsents = true,
+    bool marketingConsents = false,
   }) async {
     try {
       final response = await _apiService.post(
@@ -62,11 +64,13 @@ class AuthService {
           'email': email,
           'password': password,
           'password_confirmation': passwordConfirmation,
+          'privacy_consents_given': privacyConsents,
+          'marketing_consents_given': marketingConsents,
         },
       );
       
-      if (response.statusCode == 201 && response.data['success'] == true) {
-        final token = response.data['data']['token'];
+      if (response.statusCode == 201) {
+        final token = response.data['data']['access_token'];
         final userData = response.data['data']['user'];
         
         // Save token and user data
@@ -113,7 +117,7 @@ class AuthService {
       
       // If not found locally, fetch from API
       final response = await _apiService.get(ApiConfig.userEndpoint);
-      if (response.statusCode == 200 && response.data['success'] == true) {
+      if (response.statusCode == 200) {
         final userData = response.data['data'];
         await _saveUserData(userData);
         return User.fromJson(userData);

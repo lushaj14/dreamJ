@@ -64,6 +64,8 @@ class AuthProvider extends ChangeNotifier {
     required String email,
     required String password,
     required String passwordConfirmation,
+    bool privacyConsents = true,
+    bool marketingConsents = false,
   }) async {
     try {
       _setState(AuthState.loading);
@@ -74,6 +76,8 @@ class AuthProvider extends ChangeNotifier {
         email: email,
         password: password,
         passwordConfirmation: passwordConfirmation,
+        privacyConsents: privacyConsents,
+        marketingConsents: marketingConsents,
       );
       
       _user = user;

@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -173,6 +174,8 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                           color: Colors.transparent,
                           child: InkWell(
                             onTap: () {
+                              // Add haptic feedback for better UX
+                              HapticFeedback.lightImpact();
                               themeProvider.toggleTheme();
                             },
                             borderRadius: BorderRadius.circular(25),
