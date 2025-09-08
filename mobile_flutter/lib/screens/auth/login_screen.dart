@@ -153,45 +153,54 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
   Widget build(BuildContext context) {
     final bool isLocked = _lockoutTime != null && _lockoutTime!.isAfter(DateTime.now());
     
-    return Consumer<ThemeProvider>(
-      builder: (context, themeProvider, _) {
-        return Scaffold(
-          body: Container(
+    return Scaffold(
+      body: Consumer<ThemeProvider>(
+        builder: (context, themeProvider, child) {
+          return Container(
             decoration: themeProvider.isDarkMode 
               ? ThemeConfig.getDarkGradientDecoration()
               : ThemeConfig.getLightGradientDecoration(),
             child: Stack(
               children: [
-                // Theme Toggle Button
+                // Theme Toggle Button (Optimized)
                 Positioned(
                   top: 50,
                   right: 20,
                   child: SafeArea(
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        onTap: () {
-                          themeProvider.toggleTheme();
-                        },
-                        borderRadius: BorderRadius.circular(25),
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Theme.of(context).colorScheme.surface.withAlpha(128),
-                            border: Border.all(
-                              color: Theme.of(context).colorScheme.outline.withAlpha(77),
+                    child: Consumer<ThemeProvider>(
+                      builder: (context, themeProvider, _) {
+                        return Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
+                              themeProvider.toggleTheme();
+                            },
+                            borderRadius: BorderRadius.circular(25),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Theme.of(context).colorScheme.surface.withAlpha(128),
+                                border: Border.all(
+                                  color: Theme.of(context).colorScheme.outline.withAlpha(77),
+                                ),
+                              ),
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 200),
+                                child: Icon(
+                                  themeProvider.isDarkMode 
+                                    ? Icons.light_mode 
+                                    : Icons.dark_mode,
+                                  key: ValueKey(themeProvider.isDarkMode),
+                                  color: Theme.of(context).colorScheme.primary,
+                                  size: 20,
+                                ),
+                              ),
                             ),
                           ),
-                          child: Icon(
-                            themeProvider.isDarkMode 
-                              ? Icons.light_mode 
-                              : Icons.dark_mode,
-                            color: Theme.of(context).colorScheme.primary,
-                            size: 20,
-                          ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
                   ),
                 ),
@@ -608,9 +617,9 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
             ),
               ],
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 

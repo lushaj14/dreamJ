@@ -35,10 +35,11 @@ class ThemeProvider extends ChangeNotifier {
   }
 
   void setThemeMode(ThemeMode mode) async {
+    if (_themeMode == mode) return; // Prevent unnecessary updates
+    
     _themeMode = mode;
-    notifyListeners();
-
-    // Save to preferences
+    
+    // Save to preferences first, then notify
     final prefs = await SharedPreferences.getInstance();
     String themeString;
     switch (mode) {
@@ -53,13 +54,14 @@ class ThemeProvider extends ChangeNotifier {
         break;
     }
     await prefs.setString(_themeKey, themeString);
+    
+    // Notify after saving to prevent race conditions
+    notifyListeners();
   }
 
   void toggleTheme() {
-    if (_themeMode == ThemeMode.light) {
-      setThemeMode(ThemeMode.dark);
-    } else {
-      setThemeMode(ThemeMode.light);
-    }
+    // Use immediate state change for better performance
+    final newMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+    setThemeMode(newMode);
   }
 }

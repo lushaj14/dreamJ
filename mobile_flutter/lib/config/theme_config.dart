@@ -205,24 +205,24 @@ class ThemeConfig {
     );
   }
 
-  // Gradient decorations
-  static BoxDecoration getDarkGradientDecoration() {
-    return const BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: darkGradientColors,
-      ),
-    );
-  }
+  // Cached gradient decorations for better performance
+  static const BoxDecoration _darkGradientDecoration = BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: darkGradientColors,
+    ),
+  );
 
-  static BoxDecoration getLightGradientDecoration() {
-    return const BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: lightGradientColors,
-      ),
-    );
-  }
+  static const BoxDecoration _lightGradientDecoration = BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: lightGradientColors,
+    ),
+  );
+
+  // Gradient decorations - now return const values
+  static BoxDecoration getDarkGradientDecoration() => _darkGradientDecoration;
+  static BoxDecoration getLightGradientDecoration() => _lightGradientDecoration;
 }
