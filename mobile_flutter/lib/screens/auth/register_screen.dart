@@ -18,6 +18,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _passwordConfirmationController = TextEditingController();
   bool _isPasswordVisible = false;
   bool _isPasswordConfirmationVisible = false;
+  bool _privacyConsents = false;
+  bool _marketingConsents = false;
 
   @override
   void dispose() {
@@ -37,14 +39,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
       body: SafeArea(
         child: Consumer<AuthProvider>(
           builder: (context, authProvider, child) {
-            return Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Form(
-                key: _formKey,
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
+            final screenWidth = MediaQuery.of(context).size.width;
+            final screenHeight = MediaQuery.of(context).size.height;
+            final isTablet = screenWidth > 600;
+            final isLandscape = screenWidth > screenHeight;
+            
+            return Center(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isTablet 
+                    ? (isLandscape ? screenWidth * 0.25 : screenWidth * 0.2)
+                    : 24.0,
+                  vertical: 24.0,
+                ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: isTablet ? 500 : double.infinity,
+                  ),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
                       // Logo or App Title
                       const Icon(
                         Icons.auto_stories,
@@ -164,6 +180,47 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           return null;
                         },
                       ),
+                      const SizedBox(height: 16),
+
+                      // Privacy Consent Checkbox
+                      CheckboxListTile(
+                        value: _privacyConsents,
+                        onChanged: (value) {
+                          setState(() {
+                            _privacyConsents = value ?? false;
+                          });
+                        },
+                        controlAffinity: ListTileControlAffinity.leading,
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text(
+                          'Gizlilik politikasını okudum ve kabul ediyorum',
+                          style: TextStyle(fontSize: 14),
+                        ),
+                        subtitle: _privacyConsents ? null : const Text(
+                          'Hesap oluşturmak için zorunlu',
+                          style: TextStyle(color: Colors.red, fontSize: 12),
+                        ),
+                      ),
+                      
+                      // Marketing Consent Checkbox
+                      CheckboxListTile(
+                        value: _marketingConsents,
+                        onChanged: (value) {
+                          setState(() {
+                            _marketingConsents = value ?? false;
+                          });
+                        },
+                        controlAffinity: ListTileControlAffinity.leading,
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text(
+                          'Pazarlama e-postaları almak istiyorum',
+                          style: TextStyle(fontSize: 14),
+                        ),
+                        subtitle: const Text(
+                          'İsteğe bağlı',
+                          style: TextStyle(fontSize: 12),
+                        ),
+                      ),
                       const SizedBox(height: 24),
 
                       // Error Message
@@ -216,7 +273,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         },
                         child: const Text('Zaten hesabınız var mı? Giriş yapın'),
                       ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -229,6 +287,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   void _handleRegister() async {
     if (_formKey.currentState!.validate()) {
+      // Privacy consent kontrolü
+      if (!_privacyConsents) {
+        Fluttertoast.showToast(
+          msg: "Gizlilik politikasını kabul etmelisiniz",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: Colors.red,
+        );
+        return;
+      }
+      
       final authProvider = context.read<AuthProvider>();
       authProvider.clearError();
       
@@ -237,6 +306,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         email: _emailController.text.trim(),
         password: _passwordController.text,
         passwordConfirmation: _passwordConfirmationController.text,
+        privacyConsents: _privacyConsents,
+        marketingConsents: _marketingConsents,
       );
 
       if (success) {
