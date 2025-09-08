@@ -20,7 +20,17 @@
       "Bash(pkill:*)",
       "Bash(osascript:*)",
       "Bash(curl:*)",
-      "Bash(sed:*)"
+      "Bash(sed:*)",
+      "Bash(npx tsc:*)",
+      "Bash(killall:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(flutter run:*)",
+      "Bash(flutter build:*)",
+      "Bash(dart analyze:*)",
+      "Bash(brew install:*)",
+      "Bash(export PATH=\"/opt/homebrew/opt/openjdk@17/bin:$PATH\")",
+      "Bash(export JAVA_HOME=\"/opt/homebrew/opt/openjdk@17\")",
+      "Bash(flutter doctor:*)"
     ],
     "deny": [],
     "ask": []

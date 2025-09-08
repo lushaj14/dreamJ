@@ -1,0 +1,155 @@
+import 'dart:convert';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import '../models/user.dart';
+import '../config/api_config.dart';
+import 'api_service.dart';
+
+class AuthService {
+  static final AuthService _instance = AuthService._internal();
+  factory AuthService() => _instance;
+  
+  final ApiService _apiService = ApiService();
+  final FlutterSecureStorage _storage = const FlutterSecureStorage();
+  
+  AuthService._internal();
+  
+  // Login
+  Future<User> login(String email, String password) async {
+    try {
+      final response = await _apiService.post(
+        ApiConfig.loginEndpoint,
+        data: {
+          'email': email,
+          'password': password,
+        },
+      );
+      
+      if (response.statusCode == 200 && response.data['success'] == true) {
+        final token = response.data['data']['token'];
+        final userData = response.data['data']['user'];
+        
+        // Save token and user data
+        await _apiService.saveToken(token);
+        await _saveUserData(userData);
+        
+        return User.fromJson(userData);
+      } else {
+        throw ApiException(
+          response.data['message'] ?? 'Giriş başarısız',
+          response.statusCode,
+        );
+      }
+    } catch (e) {
+      if (e is ApiException) {
+        rethrow;
+      }
+      throw ApiException('Giriş sırasında bir hata oluştu', null);
+    }
+  }
+  
+  // Register
+  Future<User> register({
+    required String name,
+    required String email,
+    required String password,
+    required String passwordConfirmation,
+  }) async {
+    try {
+      final response = await _apiService.post(
+        ApiConfig.registerEndpoint,
+        data: {
+          'name': name,
+          'email': email,
+          'password': password,
+          'password_confirmation': passwordConfirmation,
+        },
+      );
+      
+      if (response.statusCode == 201 && response.data['success'] == true) {
+        final token = response.data['data']['token'];
+        final userData = response.data['data']['user'];
+        
+        // Save token and user data
+        await _apiService.saveToken(token);
+        await _saveUserData(userData);
+        
+        return User.fromJson(userData);
+      } else {
+        throw ApiException(
+          response.data['message'] ?? 'Kayıt başarısız',
+          response.statusCode,
+        );
+      }
+    } catch (e) {
+      if (e is ApiException) {
+        rethrow;
+      }
+      throw ApiException('Kayıt sırasında bir hata oluştu', null);
+    }
+  }
+  
+  // Logout
+  Future<void> logout() async {
+    try {
+      await _apiService.post(ApiConfig.logoutEndpoint);
+    } catch (e) {
+      // Even if logout fails on server, clear local data
+    } finally {
+      await _clearAuthData();
+    }
+  }
+  
+  // Get current user
+  Future<User?> getCurrentUser() async {
+    try {
+      final token = await _apiService.getToken();
+      if (token == null) return null;
+      
+      // Try to get user from local storage first
+      final userJson = await _storage.read(key: 'user');
+      if (userJson != null) {
+        return User.fromJson(jsonDecode(userJson));
+      }
+      
+      // If not found locally, fetch from API
+      final response = await _apiService.get(ApiConfig.userEndpoint);
+      if (response.statusCode == 200 && response.data['success'] == true) {
+        final userData = response.data['data'];
+        await _saveUserData(userData);
+        return User.fromJson(userData);
+      }
+      
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+  
+  // Check if user is logged in
+  Future<bool> isLoggedIn() async {
+    final token = await _apiService.getToken();
+    return token != null;
+  }
+  
+  // Save user data to secure storage
+  Future<void> _saveUserData(Map<String, dynamic> userData) async {
+    await _storage.write(key: 'user', value: jsonEncode(userData));
+  }
+  
+  // Clear all auth data
+  Future<void> _clearAuthData() async {
+    await _apiService.removeToken();
+    await _storage.delete(key: 'user');
+  }
+  
+  // Refresh token (if your backend supports it)
+  Future<bool> refreshToken() async {
+    try {
+      // Implement token refresh logic here if needed
+      // This would depend on your Laravel backend implementation
+      return false;
+    } catch (e) {
+      return false;
+    }
+  }
+}
