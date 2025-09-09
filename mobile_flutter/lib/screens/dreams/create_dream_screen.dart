@@ -17,7 +17,7 @@ class _CreateDreamScreenState extends State<CreateDreamScreen> {
   final _tagController = TextEditingController();
   
   String? _selectedMood;
-  List<String> _tags = [];
+  final List<String> _tags = [];
   bool _isPublic = false;
   DateTime _dreamDate = DateTime.now();
   
@@ -132,7 +132,7 @@ class _CreateDreamScreenState extends State<CreateDreamScreen> {
                       
                       // Mood Selector
                       DropdownButtonFormField<String>(
-                        value: _selectedMood,
+                        initialValue: _selectedMood,
                         decoration: const InputDecoration(
                           labelText: 'Rüya Hissi',
                           prefixIcon: Icon(Icons.mood),
@@ -362,7 +362,9 @@ class _CreateDreamScreenState extends State<CreateDreamScreen> {
         }
         
         // Navigate back
-        Navigator.pop(context, dream);
+        if (mounted) {
+          Navigator.pop(context, dream);
+        }
       }
     }
   }

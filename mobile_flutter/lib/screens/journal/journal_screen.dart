@@ -53,8 +53,8 @@ class _JournalScreenState extends State<JournalScreen> {
             ),
           );
         },
-        child: const Icon(Icons.add),
         backgroundColor: const Color(0xFF8B7FDF),
+        child: const Icon(Icons.add),
       ),
     );
   }

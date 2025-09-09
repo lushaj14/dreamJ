@@ -68,12 +68,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         color: Color(0xFF8B7FDF),
                       ),
                       const SizedBox(height: 16),
-                      const Text(
+                      Text(
                         'Hesap Oluştur',
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -252,14 +252,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ElevatedButton(
                         onPressed: authProvider.isLoading ? null : _handleRegister,
                         child: authProvider.isLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 height: 20,
                                 width: 20,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                    Colors.white,
-                                  ),
+                                  color: Theme.of(context).colorScheme.onPrimary,
                                 ),
                               )
                             : const Text('Kayıt Ol'),
@@ -310,7 +308,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         marketingConsents: _marketingConsents,
       );
 
-      if (success) {
+      if (success && mounted) {
         Fluttertoast.showToast(
           msg: "Hesabınız başarıyla oluşturuldu",
           toastLength: Toast.LENGTH_SHORT,

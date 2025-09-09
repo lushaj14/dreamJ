@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:async';
 
 class ThemeProvider extends ChangeNotifier {
   static const String _themeKey = 'theme_mode';
   ThemeMode _themeMode = ThemeMode.dark;
-  Timer? _debounceTimer;
-  bool _isUpdating = false;
 
   ThemeMode get themeMode => _themeMode;
   bool get isDarkMode => _themeMode == ThemeMode.dark;
@@ -37,20 +35,38 @@ class ThemeProvider extends ChangeNotifier {
     }
   }
 
-  void setThemeMode(ThemeMode mode) async {
-    if (_themeMode == mode || _isUpdating) return; // Prevent unnecessary updates
+  void setThemeMode(ThemeMode mode) {
+    if (_themeMode == mode) return; // Prevent unnecessary updates
     
-    _isUpdating = true;
+    // Immediately update theme - NO DELAYS!
     _themeMode = mode;
     
-    // Cancel previous timer if exists
-    _debounceTimer?.cancel();
+    // Update SystemUI immediately for instant feedback
+    _updateSystemUIOverlay(mode == ThemeMode.dark);
     
-    // Immediate UI update
+    // Notify listeners for UI rebuild
     notifyListeners();
     
-    // Debounced preference save
-    _debounceTimer = Timer(const Duration(milliseconds: 300), () async {
+    // Save preference in background without blocking UI
+    _saveThemePreference(mode);
+  }
+  
+  void _updateSystemUIOverlay(bool isDarkMode) {
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: isDarkMode ? Brightness.light : Brightness.dark,
+        statusBarBrightness: isDarkMode ? Brightness.dark : Brightness.light,
+        systemNavigationBarColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
+        systemNavigationBarIconBrightness: isDarkMode ? Brightness.light : Brightness.dark,
+        systemNavigationBarDividerColor: Colors.transparent,
+      ),
+    );
+  }
+  
+  // Separate method for async preference saving
+  Future<void> _saveThemePreference(ThemeMode mode) async {
+    try {
       final prefs = await SharedPreferences.getInstance();
       String themeString;
       switch (mode) {
@@ -65,20 +81,19 @@ class ThemeProvider extends ChangeNotifier {
           break;
       }
       await prefs.setString(_themeKey, themeString);
-      _isUpdating = false;
-    });
+    } catch (e) {
+      debugPrint('Failed to save theme preference: $e');
+    }
   }
 
   void toggleTheme() {
     // Use immediate state change for better performance
-    if (_isUpdating) return; // Prevent rapid toggles
     final newMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
     setThemeMode(newMode);
   }
   
   @override
   void dispose() {
-    _debounceTimer?.cancel();
     super.dispose();
   }
 }

@@ -66,7 +66,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       style: TextStyle(
                         fontSize: isTablet ? 28 : 24,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -79,7 +79,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         : 'Kayıtlı e-posta adresinizi girin. Size şifre sıfırlama bağlantısı göndereceğiz.',
                       style: TextStyle(
                         fontSize: isTablet ? 16 : 14,
-                        color: Colors.white60,
+                        color: Theme.of(context).colorScheme.onSurface.withAlpha(153),
                       ),
                       textAlign: TextAlign.center,
                     ),

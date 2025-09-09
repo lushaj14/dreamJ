@@ -15,11 +15,14 @@ void main() {
 
 // System UI overlay update function
 void _updateSystemUIOverlay(bool isDarkMode) {
+  // Force status bar brightness regardless of system theme
+  // Light app theme = ALWAYS dark icons
+  // Dark app theme = ALWAYS light icons
   SystemChrome.setSystemUIOverlayStyle(
     SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: isDarkMode ? Brightness.light : Brightness.dark,
-      statusBarBrightness: isDarkMode ? Brightness.dark : Brightness.light,
+      statusBarBrightness: isDarkMode ? Brightness.dark : Brightness.light, // Force brightness
       systemNavigationBarColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
       systemNavigationBarIconBrightness: isDarkMode ? Brightness.light : Brightness.dark,
       systemNavigationBarDividerColor: Colors.transparent,
@@ -40,9 +43,6 @@ class DreamJournalApp extends StatelessWidget {
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, child) {
-          // Update system UI overlay style based on theme
-          _updateSystemUIOverlay(themeProvider.isDarkMode);
-          
           return MaterialApp(
             title: 'Dream Journal',
             theme: ThemeConfig.lightTheme,

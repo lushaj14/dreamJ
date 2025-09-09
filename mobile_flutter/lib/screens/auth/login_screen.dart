@@ -163,6 +163,32 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
               : ThemeConfig.getLightGradientDecoration(),
             child: Stack(
               children: [
+                // Status Bar Gradient Overlay for icon contrast
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    height: MediaQuery.of(context).padding.top + 10,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: themeProvider.isDarkMode
+                          ? [
+                              Colors.black.withValues(alpha: 0.6),
+                              Colors.black.withValues(alpha: 0.2),
+                              Colors.transparent,
+                            ]
+                          : [
+                              Colors.white.withValues(alpha: 0.8),
+                              Colors.white.withValues(alpha: 0.4),
+                              Colors.transparent,
+                            ],
+                      ),
+                    ),
+                  ),
+                ),
                 // Theme Toggle Button (Optimized)
                 Positioned(
                   top: 50,
@@ -762,8 +788,10 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
         _loginAttempts = 0;
         await prefs.remove('lockout_time');
         
-        // Success animation
-        await _successAnimationController.forward();
+        // Success animation - check if still mounted
+        if (mounted) {
+          await _successAnimationController.forward();
+        }
         
         Fluttertoast.showToast(
           msg: "Başarıyla giriş yapıldı",
