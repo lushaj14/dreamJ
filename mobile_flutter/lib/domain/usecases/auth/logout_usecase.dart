@@ -1,0 +1,15 @@
+import '../../repositories/auth_repository.dart';
+
+class LogoutUseCase {
+  final AuthRepository _repository;
+
+  LogoutUseCase(this._repository);
+
+  Future<void> execute() async {
+    try {
+      await _repository.logout();
+    } catch (e) {
+      throw Exception('Logout failed: $e');
+    }
+  }
+}

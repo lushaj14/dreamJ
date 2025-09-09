@@ -73,6 +73,7 @@ dependencies:
   
   # Connectivity check
   connectivity_plus: ^6.1.1
+  get_it: ^8.2.0
 
 dev_dependencies:
   flutter_test:

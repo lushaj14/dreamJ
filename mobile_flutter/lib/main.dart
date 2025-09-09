@@ -7,8 +7,11 @@ import 'providers/dream_provider.dart';
 import 'providers/theme_provider.dart';
 import 'features/auth/auth.dart'; // Use barrel export for cleaner imports
 import 'screens/main_navigation.dart';
+import 'core/di/injection_container.dart' as di;
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await di.init();
   runApp(const DreamJournalApp());
 }
 
