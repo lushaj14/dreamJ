@@ -37,18 +37,21 @@ class CreateDreamUseCase {
     // Create dream entity
     final dream = Dream(
       id: 0, // Will be assigned by backend
+      userId: 0, // Will be set by backend based on auth
       title: title,
       content: content,
-      date: date,
       mood: mood,
       tags: tags ?? [],
+      images: [], // Empty images array
+      isPublic: false, // Default to private
+      dreamDate: date,
       clarity: clarity ?? 5,
       isLucid: isLucid ?? false,
       isRecurring: isRecurring ?? false,
       isNightmare: isNightmare ?? false,
-      userId: 0, // Will be set by backend based on auth
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
+      user: null, // No user object for creation
     );
 
     try {

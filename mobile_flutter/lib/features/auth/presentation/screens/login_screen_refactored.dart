@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../../../../providers/auth_provider.dart';
-import '../../../../providers/theme_provider.dart';
 import '../components/login_form.dart';
 
 class LoginScreenRefactored extends StatefulWidget {
@@ -16,6 +13,9 @@ class _LoginScreenRefactoredState extends State<LoginScreenRefactored>
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
+  
+  bool _isLoading = false;
+  bool _rememberMe = false;
 
   @override
   void initState() {
@@ -103,7 +103,17 @@ class _LoginScreenRefactoredState extends State<LoginScreenRefactored>
                         SizedBox(height: isTablet ? 48 : 32),
                         
                         // Login Form Component
-                        const LoginForm(),
+                        LoginForm(
+                          onSubmit: _handleLogin,
+                          onForgotPassword: _handleForgotPassword,
+                          isLoading: _isLoading,
+                          rememberMe: _rememberMe,
+                          onRememberMeChanged: (value) {
+                            setState(() {
+                              _rememberMe = value ?? false;
+                            });
+                          },
+                        ),
                       ],
                     ),
                   ),
@@ -177,5 +187,24 @@ class _LoginScreenRefactoredState extends State<LoginScreenRefactored>
         ),
       ],
     );
+  }
+
+  void _handleLogin(String email, String password) {
+    setState(() {
+      _isLoading = true;
+    });
+    
+    // TODO: Implement login logic
+    Future.delayed(const Duration(seconds: 2), () {
+      setState(() {
+        _isLoading = false;
+      });
+      // Handle login result
+    });
+  }
+  
+  void _handleForgotPassword() {
+    // TODO: Implement forgot password logic
+    // Forgot password tapped
   }
 }

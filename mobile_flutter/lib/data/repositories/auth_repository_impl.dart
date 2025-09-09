@@ -10,11 +10,8 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<User?> login(String email, String password) async {
     try {
-      final response = await _authService.login(email, password);
-      if (response != null && response['user'] != null) {
-        return User.fromJson(response['user']);
-      }
-      return null;
+      final user = await _authService.login(email, password);
+      return user;
     } catch (e) {
       throw Exception('Login failed: $e');
     }
@@ -23,11 +20,13 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<User?> register(String name, String email, String password) async {
     try {
-      final response = await _authService.register(name, email, password);
-      if (response != null && response['user'] != null) {
-        return User.fromJson(response['user']);
-      }
-      return null;
+      final user = await _authService.register(
+        name: name,
+        email: email,
+        password: password,
+        passwordConfirmation: password,
+      );
+      return user;
     } catch (e) {
       throw Exception('Registration failed: $e');
     }
@@ -45,11 +44,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<User?> getCurrentUser() async {
     try {
-      final userData = await _authService.getCurrentUser();
-      if (userData != null) {
-        return User.fromJson(userData);
-      }
-      return null;
+      return await _authService.getCurrentUser();
     } catch (e) {
       return null;
     }
@@ -58,8 +53,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<bool> isAuthenticated() async {
     try {
-      final token = await _authService.getAccessToken();
-      return token != null && token.isNotEmpty;
+      return await _authService.isLoggedIn();
     } catch (e) {
       return false;
     }

@@ -14,6 +14,7 @@ import '../../data/datasources/api_service.dart';
 import '../../data/datasources/auth_service.dart';
 import '../../data/datasources/dream_service.dart';
 import '../../data/repositories/auth_repository_impl.dart';
+import '../../data/repositories/dream_repository_impl.dart';
 
 // Presentation
 import '../../providers/auth_provider.dart';
@@ -35,10 +36,9 @@ Future<void> init() async {
     () => AuthRepositoryImpl(sl()),
   );
   
-  // TODO: Add DreamRepositoryImpl when created
-  // sl.registerLazySingleton<DreamRepository>(
-  //   () => DreamRepositoryImpl(sl()),
-  // );
+  sl.registerLazySingleton<DreamRepository>(
+    () => DreamRepositoryImpl(sl()),
+  );
   
   // Use Cases - Auth
   sl.registerLazySingleton(() => LoginUseCase(sl()));
@@ -46,8 +46,8 @@ Future<void> init() async {
   sl.registerLazySingleton(() => LogoutUseCase(sl()));
   
   // Use Cases - Dream
-  // sl.registerLazySingleton(() => CreateDreamUseCase(sl()));
-  // sl.registerLazySingleton(() => GetDreamsUseCase(sl()));
+  sl.registerLazySingleton(() => CreateDreamUseCase(sl()));
+  sl.registerLazySingleton(() => GetDreamsUseCase(sl()));
   
   // Providers
   sl.registerFactory(() => AuthProvider());

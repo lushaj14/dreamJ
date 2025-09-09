@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../domain/entities/user.dart';
-import '../services/auth_service.dart';
+import '../data/datasources/auth_service.dart';
 
 enum AuthState {
   initial,

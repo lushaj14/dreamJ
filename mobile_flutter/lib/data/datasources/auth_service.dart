@@ -147,13 +147,102 @@ class AuthService {
   }
   
   // Refresh token (if your backend supports it)
-  Future<bool> refreshToken() async {
+  Future<void> refreshToken() async {
     try {
       // Implement token refresh logic here if needed
       // This would depend on your Laravel backend implementation
-      return false;
     } catch (e) {
-      return false;
+      throw ApiException('Token refresh failed', null);
     }
   }
+
+  // Get access token
+  Future<String?> getAccessToken() async {
+    return await _apiService.getToken();
+  }
+
+  // Update profile
+  Future<void> updateProfile(Map<String, dynamic> userData) async {
+    try {
+      final response = await _apiService.put(
+        ApiConfig.updateProfileEndpoint,
+        data: userData,
+      );
+      
+      if (response.statusCode == 200) {
+        // Update local user data
+        final updatedUserData = response.data['data'];
+        await _saveUserData(updatedUserData);
+      } else {
+        throw ApiException(
+          response.data['message'] ?? 'Profil güncellemesi başarısız',
+          response.statusCode,
+        );
+      }
+    } catch (e) {
+      if (e is ApiException) {
+        rethrow;
+      }
+      throw ApiException('Profil güncellemesi sırasında bir hata oluştu', null);
+    }
+  }
+
+  // Reset password
+  Future<void> resetPassword(String email) async {
+    try {
+      final response = await _apiService.post(
+        ApiConfig.resetPasswordEndpoint,
+        data: {'email': email},
+      );
+      
+      if (response.statusCode != 200) {
+        throw ApiException(
+          response.data['message'] ?? 'Şifre sıfırlama başarısız',
+          response.statusCode,
+        );
+      }
+    } catch (e) {
+      if (e is ApiException) {
+        rethrow;
+      }
+      throw ApiException('Şifre sıfırlama sırasında bir hata oluştu', null);
+    }
+  }
+
+  // Change password
+  Future<void> changePassword(String oldPassword, String newPassword) async {
+    try {
+      final response = await _apiService.post(
+        ApiConfig.changePasswordEndpoint,
+        data: {
+          'current_password': oldPassword,
+          'password': newPassword,
+          'password_confirmation': newPassword,
+        },
+      );
+      
+      if (response.statusCode != 200) {
+        throw ApiException(
+          response.data['message'] ?? 'Şifre değiştirme başarısız',
+          response.statusCode,
+        );
+      }
+    } catch (e) {
+      if (e is ApiException) {
+        rethrow;
+      }
+      throw ApiException('Şifre değiştirme sırasında bir hata oluştu', null);
+    }
+  }
+}
+
+// API Exception class for error handling
+class ApiException implements Exception {
+  final String message;
+  final int? statusCode;
+  
+  ApiException(this.message, this.statusCode);
+  
+  @override
+  String toString() => 'ApiException: $message';
 }

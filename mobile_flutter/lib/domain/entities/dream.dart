@@ -10,6 +10,10 @@ class Dream {
   final List<String> images;
   final bool isPublic;
   final DateTime dreamDate;
+  final int clarity;
+  final bool isLucid;
+  final bool isRecurring;
+  final bool isNightmare;
   final DateTime createdAt;
   final DateTime updatedAt;
   final User? user; // Optional user details
@@ -24,6 +28,10 @@ class Dream {
     required this.images,
     required this.isPublic,
     required this.dreamDate,
+    required this.clarity,
+    required this.isLucid,
+    required this.isRecurring,
+    required this.isNightmare,
     required this.createdAt,
     required this.updatedAt,
     this.user,
@@ -44,6 +52,10 @@ class Dream {
           : [],
       isPublic: json['is_public'] ?? false,
       dreamDate: DateTime.parse(json['dream_date'] ?? DateTime.now().toIso8601String()),
+      clarity: json['clarity'] ?? 5,
+      isLucid: json['is_lucid'] ?? false,
+      isRecurring: json['is_recurring'] ?? false,
+      isNightmare: json['is_nightmare'] ?? false,
       createdAt: DateTime.parse(json['created_at'] ?? DateTime.now().toIso8601String()),
       updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
       user: json['user'] != null ? User.fromJson(json['user']) : null,
@@ -61,6 +73,10 @@ class Dream {
       'images': images,
       'is_public': isPublic,
       'dream_date': dreamDate.toIso8601String(),
+      'clarity': clarity,
+      'is_lucid': isLucid,
+      'is_recurring': isRecurring,
+      'is_nightmare': isNightmare,
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
       if (user != null) 'user': user!.toJson(),
@@ -77,6 +93,10 @@ class Dream {
     List<String>? images,
     bool? isPublic,
     DateTime? dreamDate,
+    int? clarity,
+    bool? isLucid,
+    bool? isRecurring,
+    bool? isNightmare,
     DateTime? createdAt,
     DateTime? updatedAt,
     User? user,
@@ -91,6 +111,10 @@ class Dream {
       images: images ?? this.images,
       isPublic: isPublic ?? this.isPublic,
       dreamDate: dreamDate ?? this.dreamDate,
+      clarity: clarity ?? this.clarity,
+      isLucid: isLucid ?? this.isLucid,
+      isRecurring: isRecurring ?? this.isRecurring,
+      isNightmare: isNightmare ?? this.isNightmare,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       user: user ?? this.user,
@@ -105,6 +129,9 @@ class Dream {
   
   @override
   int get hashCode => id.hashCode;
+  
+  // Convenience getter for date
+  DateTime get date => dreamDate;
   
   @override
   String toString() {

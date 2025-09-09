@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'journal/journal_screen.dart';
-import 'dreams/dreams_screen.dart';
+import '../features/journal/journal.dart';
+import '../features/dreams/dreams.dart';
 import 'community/community_screen.dart';
 import 'insights/insights_screen.dart';
-import 'profile/profile_screen.dart';
+import '../features/profile/profile.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
