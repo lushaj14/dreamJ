@@ -229,18 +229,21 @@ class DreamProvider extends ChangeNotifier {
     _clearError();
   }
   
-  // Private methods
-  void _setLoading(bool loading) {
+  // Protected methods (for subclasses)
+  @protected
+  void setLoading(bool loading) {
     _isLoading = loading;
     notifyListeners();
   }
   
-  void _setError(String message) {
+  @protected
+  void setError(String message) {
     _errorMessage = message;
     notifyListeners();
   }
   
-  void _clearError() {
-    _errorMessage = null;
-  }
+  // Private methods for internal use
+  void _setLoading(bool loading) => setLoading(loading);
+  void _setError(String message) => setError(message);
+  void _clearError() => clearError();
 }

@@ -19,6 +19,7 @@ import '../../data/repositories/dream_repository_impl.dart';
 // Presentation
 import '../../providers/auth_provider.dart';
 import '../../providers/dream_provider.dart';
+import '../../providers/dream_provider_with_pagination.dart';
 import '../../providers/theme_provider.dart';
 
 final sl = GetIt.instance;
@@ -51,7 +52,9 @@ Future<void> init() async {
   
   // Providers
   sl.registerFactory(() => AuthProvider());
-  sl.registerFactory(() => DreamProvider());
+  // Alias strategy: DreamProviderWithPagination as DreamProvider for backward compatibility
+  sl.registerFactory<DreamProvider>(() => DreamProviderWithPagination());
+  sl.registerFactory(() => DreamProviderWithPagination());
   sl.registerFactory(() => ThemeProvider());
 }
 

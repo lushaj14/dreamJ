@@ -1,6 +1,6 @@
 class ApiConfig {
   // Base URL for the Laravel backend
-  static const String baseUrl = 'http://192.168.0.27:8080/api';
+  static const String baseUrl = 'http://192.168.1.52:8080/api';
   
   // API endpoints
   static const String loginEndpoint = '/v1/auth/login';

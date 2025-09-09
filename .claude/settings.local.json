@@ -35,7 +35,9 @@
       "Bash(flutter pub:*)",
       "Bash(git add:*)",
       "Bash(find:*)",
-      "Bash(tree:*)"
+      "Bash(tree:*)",
+      "Bash(flutter test:*)",
+      "Bash(genhtml:*)"
     ],
     "deny": [],
     "ask": []
