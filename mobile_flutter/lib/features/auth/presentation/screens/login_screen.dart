@@ -5,9 +5,9 @@ import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../providers/auth_provider.dart';
-import '../../providers/theme_provider.dart';
-import '../../config/theme_config.dart';
+import '../../../../providers/auth_provider.dart';
+import '../../../../providers/theme_provider.dart';
+import '../../../../config/theme_config.dart';
 import 'register_screen.dart';
 import 'forgot_password_screen.dart';
 

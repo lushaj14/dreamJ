@@ -5,7 +5,7 @@ import 'config/theme_config.dart';
 import 'providers/auth_provider.dart';
 import 'providers/dream_provider.dart';
 import 'providers/theme_provider.dart';
-import 'screens/auth/login_screen.dart';
+import 'features/auth/auth.dart'; // Use barrel export for cleaner imports
 import 'screens/main_navigation.dart';
 
 void main() {
