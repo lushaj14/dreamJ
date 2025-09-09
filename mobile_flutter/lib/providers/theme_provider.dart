@@ -5,34 +5,31 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ThemeProvider extends ChangeNotifier {
   static const String _themeKey = 'theme_mode';
   ThemeMode _themeMode = ThemeMode.dark;
+  bool _isInitialized = false;
 
   ThemeMode get themeMode => _themeMode;
   bool get isDarkMode => _themeMode == ThemeMode.dark;
   bool get isLightMode => _themeMode == ThemeMode.light;
   bool get isSystemMode => _themeMode == ThemeMode.system;
+  bool get isInitialized => _isInitialized;
 
   ThemeProvider() {
     _loadThemeMode();
   }
 
-  void _loadThemeMode() async {
+  Future<void> _loadThemeMode() async {
     final prefs = await SharedPreferences.getInstance();
-    final savedTheme = prefs.getString(_themeKey);
+    // Force dark mode for now, ignore saved preferences
+    _themeMode = ThemeMode.dark;
     
-    if (savedTheme != null) {
-      switch (savedTheme) {
-        case 'dark':
-          _themeMode = ThemeMode.dark;
-          break;
-        case 'light':
-          _themeMode = ThemeMode.light;
-          break;
-        case 'system':
-          _themeMode = ThemeMode.system;
-          break;
-      }
-      notifyListeners();
-    }
+    // Update SystemUI immediately
+    _updateSystemUIOverlay(true);
+    
+    // Save dark mode preference
+    await prefs.setString(_themeKey, 'dark');
+    
+    _isInitialized = true;
+    notifyListeners();
   }
 
   void setThemeMode(ThemeMode mode) {
@@ -90,10 +87,5 @@ class ThemeProvider extends ChangeNotifier {
     // Use immediate state change for better performance
     final newMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
     setThemeMode(newMode);
-  }
-  
-  @override
-  void dispose() {
-    super.dispose();
   }
 }

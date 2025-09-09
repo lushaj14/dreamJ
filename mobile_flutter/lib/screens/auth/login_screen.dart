@@ -1,7 +1,6 @@
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -189,51 +188,6 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                     ),
                   ),
                 ),
-                // Theme Toggle Button (Optimized)
-                Positioned(
-                  top: 50,
-                  right: 20,
-                  child: SafeArea(
-                    child: Consumer<ThemeProvider>(
-                      builder: (context, themeProvider, _) {
-                        return Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () {
-                              // Add haptic feedback for better UX
-                              HapticFeedback.lightImpact();
-                              themeProvider.toggleTheme();
-                            },
-                            borderRadius: BorderRadius.circular(25),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Theme.of(context).colorScheme.surface.withAlpha(128),
-                                border: Border.all(
-                                  color: Theme.of(context).colorScheme.outline.withAlpha(77),
-                                ),
-                              ),
-                              child: AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 200),
-                                child: Icon(
-                                  themeProvider.isDarkMode 
-                                    ? Icons.light_mode 
-                                    : Icons.dark_mode,
-                                  key: ValueKey(themeProvider.isDarkMode),
-                                  color: Theme.of(context).colorScheme.primary,
-                                  size: 20,
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                
                 // Offline Warning
                 if (_isOffline)
               Positioned(

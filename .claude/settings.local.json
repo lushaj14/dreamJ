@@ -30,7 +30,12 @@
       "Bash(brew install:*)",
       "Bash(export PATH=\"/opt/homebrew/opt/openjdk@17/bin:$PATH\")",
       "Bash(export JAVA_HOME=\"/opt/homebrew/opt/openjdk@17\")",
-      "Bash(flutter doctor:*)"
+      "Bash(flutter doctor:*)",
+      "Bash(flutter install:*)",
+      "Bash(flutter pub:*)",
+      "Bash(git add:*)",
+      "Bash(find:*)",
+      "Bash(tree:*)"
     ],
     "deny": [],
     "ask": []

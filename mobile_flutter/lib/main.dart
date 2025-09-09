@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'config/theme_config.dart';
@@ -11,23 +10,6 @@ import 'screens/main_navigation.dart';
 
 void main() {
   runApp(const DreamJournalApp());
-}
-
-// System UI overlay update function
-void _updateSystemUIOverlay(bool isDarkMode) {
-  // Force status bar brightness regardless of system theme
-  // Light app theme = ALWAYS dark icons
-  // Dark app theme = ALWAYS light icons
-  SystemChrome.setSystemUIOverlayStyle(
-    SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: isDarkMode ? Brightness.light : Brightness.dark,
-      statusBarBrightness: isDarkMode ? Brightness.dark : Brightness.light, // Force brightness
-      systemNavigationBarColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
-      systemNavigationBarIconBrightness: isDarkMode ? Brightness.light : Brightness.dark,
-      systemNavigationBarDividerColor: Colors.transparent,
-    ),
-  );
 }
 
 class DreamJournalApp extends StatelessWidget {
