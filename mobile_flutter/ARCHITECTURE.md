@@ -39,46 +39,65 @@ lib/
 │       ├── auth_repository_impl.dart
 │       └── dream_repository_impl.dart
 │
-├── features/                # Özellik Modülleri
+├── features/                # Özellik Modülleri (SaaS-Ready)
 │   ├── auth/               # Kimlik Doğrulama
-│   │   ├── presentation/
-│   │   │   ├── screens/
-│   │   │   ├── widgets/
-│   │   │   └── components/
+│   │   ├── domain/        # Business logic
+│   │   ├── data/          # Data layer
+│   │   ├── presentation/  # UI layer
 │   │   └── auth.dart      # Barrel export
 │   │
 │   ├── dreams/            # Rüya Yönetimi
 │   │   ├── presentation/
 │   │   │   ├── screens/
-│   │   │   │   ├── dreams_screen.dart
-│   │   │   │   └── create_dream_screen.dart
 │   │   │   └── widgets/
-│   │   │       ├── dream_title_field.dart
-│   │   │       ├── dream_content_field.dart
-│   │   │       ├── mood_selector.dart
-│   │   │       └── tag_input_widget.dart
 │   │   └── dreams.dart
 │   │
 │   ├── journal/          # Günlük Özellikleri
 │   │   ├── presentation/
 │   │   │   ├── screens/
-│   │   │   │   └── journal_screen.dart
 │   │   │   └── widgets/
-│   │   │       ├── quick_entry_card.dart
-│   │   │       ├── dream_statistics_card.dart
-│   │   │       └── recent_dreams_list.dart
 │   │   └── journal.dart
 │   │
-│   └── profile/          # Profil Yönetimi
-│       ├── presentation/
-│       │   ├── screens/
-│       │   │   └── profile_screen.dart
-│       │   └── widgets/
-│       │       ├── profile_header.dart
-│       │       ├── profile_stats_card.dart
-│       │       ├── profile_menu_section.dart
-│       │       └── settings_dialog.dart
-│       └── profile.dart
+│   ├── profile/          # Profil Yönetimi
+│   │   ├── presentation/
+│   │   │   ├── screens/
+│   │   │   └── widgets/
+│   │   └── profile.dart
+│   │
+│   ├── admin/            # Admin Panel (SaaS)
+│   │   ├── domain/
+│   │   ├── data/
+│   │   └── presentation/
+│   │
+│   ├── analyst/          # Analyst Dashboard (SaaS)
+│   │   ├── domain/
+│   │   ├── data/
+│   │   └── presentation/
+│   │
+│   ├── influencer/       # Influencer System (SaaS)
+│   │   ├── domain/
+│   │   ├── data/
+│   │   └── presentation/
+│   │
+│   ├── subscription/     # Subscription Management (SaaS)
+│   │   ├── domain/
+│   │   ├── data/
+│   │   └── presentation/
+│   │
+│   ├── notifications/    # Push Notifications
+│   │   ├── domain/
+│   │   ├── data/
+│   │   └── presentation/
+│   │
+│   ├── community/        # Topluluk Özellikleri
+│   │   ├── domain/
+│   │   ├── data/
+│   │   └── presentation/
+│   │
+│   └── user/            # User Management
+│       ├── domain/
+│       ├── data/
+│       └── presentation/
 │
 └── providers/              # State Management
     ├── auth_provider.dart
