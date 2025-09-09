@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../models/dream.dart';
+import '../domain/entities/dream.dart';
 import '../services/dream_service.dart';
 
 class DreamProvider extends ChangeNotifier {

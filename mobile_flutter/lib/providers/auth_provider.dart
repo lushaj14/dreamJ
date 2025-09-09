@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../models/user.dart';
+import '../domain/entities/user.dart';
 import '../services/auth_service.dart';
 
 enum AuthState {
